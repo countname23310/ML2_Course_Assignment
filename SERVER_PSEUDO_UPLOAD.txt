@@ -1,0 +1,96 @@
+Week 15 pseudo-label pipeline — server upload checklist
+========================================================
+
+Upload the entire `week 15/` folder (or at minimum the files below).
+Do NOT upload leaked run dirs: runs/blend_self_train/, runs/local_self_train/
+
+Required directories
+--------------------
+  data/                          labeled 250 PNG (Class_0 … Class_4)
+  model_store/                   timm DINOv2 weights (or run sync on server)
+  refrence/                      make_splits.py (imported by pipeline)
+
+Core scripts (must upload)
+--------------------------
+  run_unlabeled_pipeline.py      ONE-CLICK 60k resumable pipeline (NEW)
+  unlabeled_pipeline.py          pipeline engine (required by above)
+  run_blend_self_train.py        main entry (v4/v5)
+  run_export_pseudo_labels.py    step-1 export only
+  run_pseudo_fusion_experiments.py
+  run_cv_baseline.py
+  week15_data.py
+  lora_common.py
+  model_store_utils.py
+  make_splits.py                 if present at week15 root; else refrence/make_splits.py
+  stain_aug.py                   if lora_common imports it
+
+Optional server helper
+----------------------
+  server/run_pipelines.py
+  server/env.py
+
+Precomputed split (optional — auto-created if missing)
+------------------------------------------------------
+  runs/blend_self_train_dev200/split_seed42.json
+  runs/blend_self_train_dev200/teacher_cache_v4_dev200.npz
+
+External unlabeled data (NOT uploaded with code)
+------------------------------------------------
+  Put PNGs on server separately, e.g. /data/unlabeled_cells/
+  Pass path via --unlabeled-dir
+
+Server setup
+------------
+  cd "week 15"
+  python -u model_store_utils.py   # or: python server/run_pipelines.py sync
+
+Commands
+--------
+
+A) Baseline (dev200 + frozen50 pseudo, honest BA on frozen50):
+  python -u run_blend_self_train.py ^
+    --full-dev-train --conf-threshold 0.65 --per-class-cap 10 ^
+    --rounds 2 --epochs 30 --input-size 518 --cosine-lr ^
+    --out-dir runs/blend_self_train_dev200
+
+B) Large unlabeled — step 1 export pseudo labels (~hours for 60k predict):
+  python -u run_export_pseudo_labels.py ^
+    --unlabeled-dir /path/to/unlabeled ^
+    --conf-threshold 0.70 --margin-threshold 0.12 --consensus-min 2 ^
+    --max-pseudo-total 8000 --per-class-cap 20 --adaptive-cap ^
+    --full-dev-train --input-size 518 --epochs 30 ^
+    --out-dir runs/pseudo_export
+
+  Output: runs/pseudo_export/pseudo_labels_round0_teacher.json
+
+D) ONE-CLICK resumable (60k pseudo + train + export):
+  python -u run_unlabeled_pipeline.py ^
+    --unlabeled-dir /path/to/unlabeled ^
+    --out-dir runs/unlabeled_60k --rounds 1 ^
+    --conf-threshold 0.70 --margin-threshold 0.12 --consensus-min 2 ^
+    --max-pseudo-total 5000 --per-class-cap 20 --adaptive-cap ^
+    --predict-chunk-size 1000 --epochs 30 --input-size 518 --cosine-lr
+
+  Resume after crash: run the SAME command again.
+  Fresh restart: add --fresh
+  Re-export only: add --from-stage export_model
+
+  Outputs:
+    pipeline.log              detailed timestamped progress
+    pipeline_state.json       stage completion tracker
+    predict_teacher/chunk_*.npz resume units for 60k predict
+    pseudo_labels_round0_teacher.json
+    model_export/               final student checkpoints + manifest
+
+  python -u run_blend_self_train.py ^
+    --unlabeled-dir /path/to/unlabeled ^
+    --full-dev-train --rounds 1 --conf-threshold 0.70 ^
+    --margin-threshold 0.12 --consensus-min 2 --adaptive-cap ^
+    --max-pseudo-total 5000 --per-class-cap 20 ^
+    --epochs 30 --input-size 518 --cosine-lr ^
+    --out-dir runs/blend_self_train_unlabeled
+
+Metric note
+-----------
+  BA is always computed on labeled frozen_test (50 images), not on unlabeled pool.
+  Honest ceiling ~0.70–0.72 vs strict 5-fold 0.72; ignore old 0.86+ leaked runs.

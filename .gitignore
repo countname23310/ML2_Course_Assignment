@@ -1,0 +1,57 @@
+# Git ignore rules — ML-2 Week 15 final project
+
+# === 用户指定不上传 ===
+server/
+report/
+refrence/
+
+# === 大体积产物（本地重跑生成）===
+runs/
+model_store/
+grid_runs/
+lora_repeat_runs/
+lora_rag_cache*/
+end2end_probs*/
+oof_output/
+priority_runs/
+convnext_base_finetune.log
+
+# === 数据：只忽略无标签测试集，保留 250 张有标签训练集 ===
+data/unlabeled_cells/
+
+# === 权重 / 缓存 / 中间结果 ===
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.safetensors
+*.bin
+*.onnx
+
+# === Python / 环境 ===
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+.env
+.env.*
+
+# === 日志与 IDE ===
+*.log
+tensorboard/
+.wandb/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+~$*.docx
+
+# === 本地 Word 模板（体积大，报告在 report/ 目录生成）===
+FINAL_REPORT_1.7.docx
+
+# === 根目录临时 CSV（正式提交放 results/）===
+/241240*.csv
+!results/

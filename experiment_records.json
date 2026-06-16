@@ -1,0 +1,91 @@
+{
+  "updated": "2026-06-03",
+  "best_config": "best_config.json",
+  "cv_protocol": {
+    "folds": 5,
+    "split": "StratifiedKFold",
+    "seed": 42,
+    "metrics": ["balanced_accuracy", "macro_f1"]
+  },
+  "hp_grid": {
+    "purpose": "在固定 backbone 与默认增强下，扫描 LoRA rank、训练 epoch 数、是否使用 cosine 学习率调度；每组独立 5-fold CV。",
+    "fixed": {
+      "model": "vit_small_patch14_dinov2.lvd142m",
+      "input_size": 518,
+      "batch_size": 4,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05,
+      "target_modules": ["qkv", "proj", "fc1", "fc2"],
+      "augmentation": "default PIL (flip/rotate/ColorJitter)",
+      "classifier": "linear",
+      "head_lr": 0.001,
+      "lora_lr": 0.0001,
+      "weight_decay": 0.01
+    },
+    "swept": ["rank (4/8/16)", "epochs (20/25/30)", "cosine_lr (true/false)"],
+    "summary_json": "grid_runs/grid_summary_hp.json",
+    "best_tag": "r8_e30_cosine",
+    "runs": [
+      {"tag": "r8_e30_cosine", "epochs": 30, "rank": 8, "cosine_lr": true, "ba_mean": 0.668, "json": "grid_runs/r8_e30_cosine.json"},
+      {"tag": "r8_e30", "epochs": 30, "rank": 8, "cosine_lr": false, "ba_mean": 0.664, "json": "grid_runs/r8_e30.json"},
+      {"tag": "r4_e25", "epochs": 25, "rank": 4, "cosine_lr": false, "ba_mean": 0.656, "json": "grid_runs/r4_e25.json"},
+      {"tag": "baseline_r8_e25", "epochs": 25, "rank": 8, "cosine_lr": false, "ba_mean": 0.652, "json": "grid_runs/baseline_r8_e25.json"},
+      {"tag": "r16_e25", "epochs": 25, "rank": 16, "cosine_lr": false, "ba_mean": 0.648, "json": "grid_runs/r16_e25.json"},
+      {"tag": "r8_e25_cosine", "epochs": 25, "rank": 8, "cosine_lr": true, "ba_mean": 0.64, "json": "grid_runs/r8_e25_cosine.json"},
+      {"tag": "r8_e20", "epochs": 20, "rank": 8, "cosine_lr": false, "ba_mean": 0.616, "json": "grid_runs/r8_e20.json"}
+    ]
+  },
+  "aug_grid": {
+    "purpose": "在 HP 基线设置 (r=8, 25ep, 518px) 上扫描 MixUp/CutMix/RandAugment。",
+    "base_epochs": 25,
+    "summary_json": "grid_runs/grid_summary_aug.json",
+    "best_tag": "randaugment",
+    "runs": [
+      {"tag": "randaugment", "epochs": 25, "ba_mean": 0.664, "json": "grid_runs/randaugment.json"},
+      {"tag": "mixup02", "epochs": 25, "ba_mean": 0.644, "json": "grid_runs/mixup02.json"},
+      {"tag": "mixup02_cutmix02", "epochs": 25, "ba_mean": 0.64, "json": "grid_runs/mixup02_cutmix02.json"},
+      {"tag": "cutmix02", "epochs": 25, "ba_mean": 0.624, "json": "grid_runs/cutmix02.json"},
+      {"tag": "mixup02_randaug", "epochs": 25, "ba_mean": 0.604, "json": "grid_runs/mixup02_randaug.json"}
+    ],
+    "note": "Aug 最佳未超过 HP 最佳 (0.668)；正式后续实验采用 HP 最佳，不默认开启 RandAugment。"
+  },
+  "resolution_sweep": {
+    "purpose": "固定 r=8、25ep，扫描输入分辨率 224/336/384/518。",
+    "epochs": 25,
+    "rank": 8,
+    "summary_json": "grid_runs/resolution_sweep_summary.json",
+    "best_tag": "res518",
+    "best_ba_mean": 0.64,
+    "runs": [
+      {"tag": "res518", "input_size": 518, "batch_size": 4, "epochs": 25, "ba_mean": 0.64, "json": "grid_runs/res518.json"},
+      {"tag": "res224", "input_size": 224, "batch_size": 16, "epochs": 25, "ba_mean": 0.636, "json": "grid_runs/res224.json"},
+      {"tag": "res336", "input_size": 336, "batch_size": 8, "epochs": 25, "ba_mean": 0.632, "json": "grid_runs/res336.json"},
+      {"tag": "res384", "input_size": 384, "batch_size": 8, "epochs": 25, "ba_mean": 0.62, "json": "grid_runs/res384.json"}
+    ],
+    "conclusion": "518px ??????????? HP ?? r8_e30_cosine (0.668)??????? 518 + HP ?????"
+  },
+  "early_experiments": [
+    {"name": "LoRA 早期试探", "epochs": 5, "json": "lora_results.json", "ba_mean": 0.352},
+    {"name": "DINOv2 LoRA 主结果", "epochs": 25, "json": "lora_results_dino25.json", "ba_mean": 0.636},
+    {"name": "5-seed 重复", "epochs": 25, "json": "lora_repeat_runs/lora_repeats_summary.json", "ba_mean": 0.649, "ba_std": 0.015},
+    {"name": "reproduce seed42", "epochs": 25, "json": "lora_reproduce_seed42.json", "ba_mean": 0.66},
+    {"name": "OOF baseline", "epochs": 25, "json": "lora_oof_baseline.json", "ba_mean": 0.656},
+    {"name": "LoRA + RAG ensemble", "epochs": 25, "json": "lora_rag_results.json", "ba_linear_ba": 0.672},
+    {"name": "Phikon-v2 LoRA", "epochs": 25, "json": "medical_lora_phikonv2_results.json", "ba_mean": 0.576},
+    {"name": "CLIP few-shot sweep", "epochs": null, "json": "clip_sweep_results.json", "ba_mean": 0.512},
+    {"name": "Frozen DINO RAG", "epochs": null, "json": "rag_pipeline_results.json", "ba_mean": 0.396},
+    {"name": "Backbone sweep (timm)", "epochs": null, "json": "backbone_sweep_results.json", "ba_mean": 0.488},
+    {"name": "Freeze vs unfreeze", "epochs": null, "json": "freeze_compare_results.json", "ba_mean": 0.524}
+  ],
+  "artifacts": {
+    "grid_per_run_json": "grid_runs/*.json",
+    "grid_summaries": [
+      "grid_runs/grid_summary_hp.json",
+      "grid_runs/grid_summary_aug.json",
+      "grid_runs/resolution_sweep_summary.json"
+    ],
+    "oof": "oof_output/oof_*.json",
+    "tensorboard": "runs/grid/, runs/resolution/",
+    "checkpoints": "model_store/checkpoints/grid_*/"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "source": "HP grid search (grid_runs/grid_summary_hp.json)",
+  "selected_tag": "r8_e30_cosine",
+  "selection_metric": "balanced_accuracy_mean",
+  "ba_mean": 0.668,
+  "f1_mean": 0.6629399579347082,
+  "result_json": "grid_runs/r8_e30_cosine.json",
+  "oof_json": "oof_output/oof_r8_e30_cosine.json",
+  "checkpoint_dir": "model_store/checkpoints/grid_r8_e30_cosine",
+  "notes": "后续 run_lora_cv / run_lora_submit / run_lora_repeats / run_lora_rag_cv 的 CLI 默认与此一致。",
+  "config": {
+    "model": "vit_small_patch14_dinov2.lvd142m",
+    "classifier": "linear",
+    "rank": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": ["qkv", "proj", "fc1", "fc2"],
+    "epochs": 30,
+    "batch_size": 4,
+    "head_lr": 0.001,
+    "lora_lr": 0.0001,
+    "weight_decay": 0.01,
+    "cosine_lr": true,
+    "input_size": 518,
+    "mixup_alpha": 0.0,
+    "cutmix_alpha": 0.0,
+    "randaugment": false,
+    "folds": 5,
+    "seed": 42
+  }
+}

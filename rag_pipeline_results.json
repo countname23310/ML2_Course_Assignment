@@ -1,0 +1,121 @@
+{
+  "encoder": "vit_small_patch14_dinov2.lvd142m",
+  "k": 10,
+  "results": [
+    {
+      "pipeline": 3,
+      "encoder": "vit_small_patch14_dinov2.lvd142m",
+      "mode": "majority",
+      "k": 10,
+      "llm_model": null,
+      "ba_mean": 0.396,
+      "ba_std": 0.0794,
+      "f1_mean": 0.3906,
+      "f1_std": 0.0,
+      "per_fold_ba": [],
+      "note": "full folds in terminal log"
+    },
+    {
+      "pipeline": 3,
+      "encoder": "vit_small_patch14_dinov2.lvd142m",
+      "mode": "llm",
+      "k": 10,
+      "llm_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "ba_mean": 0.22,
+      "ba_std": 0.0126,
+      "f1_mean": 0.1154,
+      "f1_std": 0.0152,
+      "per_fold_ba": [
+        0.22,
+        0.2,
+        0.22,
+        0.24,
+        0.22
+      ],
+      "per_fold_f1": [
+        0.104,
+        0.1,
+        0.13,
+        0.137,
+        0.106
+      ]
+    },
+    {
+      "pipeline": 3,
+      "encoder": "vit_small_patch14_dinov2.lvd142m",
+      "mode": "llm",
+      "k": 10,
+      "llm_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "ba_mean": 0.34,
+      "ba_std": 0.06693280212272604,
+      "f1_mean": 0.3027977545506957,
+      "f1_std": 0.07458808809746975,
+      "per_fold_ba": [
+        0.32,
+        0.24000000000000005,
+        0.44000000000000006,
+        0.32,
+        0.38
+      ],
+      "per_fold_f1": [
+        0.27166666666666667,
+        0.19473499473499473,
+        0.4136349924585218,
+        0.28173923373923376,
+        0.35221288515406163
+      ]
+    },
+    {
+      "pipeline": 3,
+      "encoder": "vit_small_patch14_dinov2.lvd142m",
+      "mode": "llm",
+      "k": 10,
+      "llm_model": "Qwen/Qwen2.5-3B-Instruct",
+      "load_4bit": false,
+      "ba_mean": 0.372,
+      "ba_std": 0.07652450587883597,
+      "f1_mean": 0.372435957171857,
+      "f1_std": 0.07301609642406083,
+      "per_fold_ba": [
+        0.27999999999999997,
+        0.27999999999999997,
+        0.42000000000000004,
+        0.41999999999999993,
+        0.45999999999999996
+      ],
+      "per_fold_f1": [
+        0.2705486542443064,
+        0.30256958727546956,
+        0.42178031806514776,
+        0.40655248133509003,
+        0.4607287449392713
+      ]
+    },
+    {
+      "pipeline": 3,
+      "encoder": "vit_small_patch14_dinov2.lvd142m",
+      "mode": "llm",
+      "k": 10,
+      "llm_model": "Qwen/Qwen2.5-7B-Instruct",
+      "load_4bit": true,
+      "ba_mean": 0.392,
+      "ba_std": 0.08447484832777151,
+      "f1_mean": 0.3863250015983627,
+      "f1_std": 0.08005865415521,
+      "per_fold_ba": [
+        0.28,
+        0.3,
+        0.4600000000000001,
+        0.44000000000000006,
+        0.48
+      ],
+      "per_fold_f1": [
+        0.27771428571428575,
+        0.30287719298245613,
+        0.4423992673992673,
+        0.43314009661835745,
+        0.475494165277447
+      ]
+    }
+  ]
+}

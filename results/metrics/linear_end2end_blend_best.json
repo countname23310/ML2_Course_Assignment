@@ -1,0 +1,15 @@
+{
+  "experiment": "linear_end2end_prob_blend",
+  "protocol": "strict 5-fold CV; per-fold blend of 3-seed linear prob_avg + 3-seed end2end prob_avg",
+  "formula": "pred = argmax(w * p_linear + (1-w) * p_end2end)",
+  "best_weight": 0.72,
+  "ba_mean": 0.72,
+  "ba_std": 0.019595917942265405,
+  "per_fold_ba": [0.76, 0.72, 0.72, 0.7, 0.7],
+  "comparison": {
+    "linear_3seed_prob_avg": 0.688,
+    "end2end_3seed_vote": 0.708,
+    "end2end_3seed_prob_avg": 0.704
+  },
+  "note": "w tuned on same 5-fold; for report prefer fixed w=0.7 or nested CV. Still all base preds are fold-honest."
+}

@@ -1,0 +1,105 @@
+{
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "classifier": "linear",
+  "augmentation": {
+    "mixup_alpha": 0.0,
+    "cutmix_alpha": 0.0,
+    "randaugment": false,
+    "cosine_lr": false
+  },
+  "lora": {
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "qkv",
+      "proj",
+      "fc1",
+      "fc2"
+    ],
+    "trainable_params": 599525,
+    "epochs": 25,
+    "head_lr": 0.001,
+    "lora_lr": 0.0001,
+    "results": {
+      "linear": {
+        "balanced_accuracy_mean": 0.656,
+        "balanced_accuracy_std": 0.03200000000000003,
+        "macro_f1_mean": 0.6421698898101644,
+        "macro_f1_std": 0.03993222900793422,
+        "per_fold_balanced_accuracy": [
+          0.6799999999999999,
+          0.6599999999999999,
+          0.7,
+          0.6199999999999999,
+          0.6199999999999999
+        ],
+        "per_fold_macro_f1": [
+          0.6758760421164514,
+          0.6447474747474748,
+          0.6941589267285861,
+          0.5872802559759082,
+          0.6087867494824015
+        ]
+      }
+    },
+    "ba_mean": 0.656,
+    "ba_std": 0.03200000000000003,
+    "f1_mean": 0.6421698898101644,
+    "f1_std": 0.03993222900793422,
+    "per_fold_ba": [
+      0.6799999999999999,
+      0.6599999999999999,
+      0.7,
+      0.6199999999999999,
+      0.6199999999999999
+    ]
+  },
+  "oof": {
+    "per_class_recall": {
+      "Class_0": 0.7,
+      "Class_1": 0.82,
+      "Class_2": 0.66,
+      "Class_3": 0.56,
+      "Class_4": 0.54
+    },
+    "macro_f1": 0.6536144256850454,
+    "confusion_matrix": [
+      [
+        35,
+        0,
+        5,
+        8,
+        2
+      ],
+      [
+        1,
+        41,
+        4,
+        3,
+        1
+      ],
+      [
+        9,
+        1,
+        33,
+        3,
+        4
+      ],
+      [
+        10,
+        6,
+        4,
+        28,
+        2
+      ],
+      [
+        4,
+        8,
+        6,
+        5,
+        27
+      ]
+    ]
+  }
+}

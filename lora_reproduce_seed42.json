@@ -1,0 +1,58 @@
+{
+  "model": "vit_small_patch14_dinov2.lvd142m",
+  "classifier": "linear",
+  "lora": {
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "qkv",
+      "proj",
+      "fc1",
+      "fc2"
+    ],
+    "trainable_params": 599525,
+    "epochs": 25,
+    "head_lr": 0.001,
+    "lora_lr": 0.0001,
+    "k": 5,
+    "knn_weights": "distance",
+    "knn_metric": "cosine",
+    "note_knn": "LoRA still trained with linear head; kNN replaces head at eval only",
+    "linear_ba_mean": 0.6599999999999999,
+    "linear_f1_mean": 0.6555942775819474,
+    "results": {
+      "linear": {
+        "balanced_accuracy_mean": 0.6599999999999999,
+        "balanced_accuracy_std": 0.025298221281346987,
+        "macro_f1_mean": 0.6555942775819474,
+        "macro_f1_std": 0.02202872431828342,
+        "per_fold_balanced_accuracy": [
+          0.6200000000000001,
+          0.6799999999999999,
+          0.6799999999999999,
+          0.6399999999999999,
+          0.6799999999999999
+        ],
+        "per_fold_macro_f1": [
+          0.6253986928104576,
+          0.6787853692201519,
+          0.6618469250048198,
+          0.6343213532552608,
+          0.6776190476190476
+        ]
+      }
+    },
+    "ba_mean": 0.6599999999999999,
+    "ba_std": 0.025298221281346987,
+    "f1_mean": 0.6555942775819474,
+    "f1_std": 0.02202872431828342,
+    "per_fold_ba": [
+      0.6200000000000001,
+      0.6799999999999999,
+      0.6799999999999999,
+      0.6399999999999999,
+      0.6799999999999999
+    ]
+  }
+}

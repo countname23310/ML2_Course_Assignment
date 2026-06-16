@@ -1,0 +1,27 @@
+{
+  "model": "phikon-v2",
+  "mode": "feature",
+  "augment": false,
+  "classifiers": {
+    "lr": {
+      "balanced_accuracy_mean": 0.516,
+      "balanced_accuracy_std": 0.054258639865002116,
+      "macro_f1_mean": 0.5124553106067442,
+      "macro_f1_std": 0.05323427330188959,
+      "per_fold_balanced_accuracy": [
+        0.5399999999999999,
+        0.42000000000000004,
+        0.5,
+        0.58,
+        0.54
+      ],
+      "per_fold_macro_f1": [
+        0.5380451127819549,
+        0.4216289592760181,
+        0.4878944726770814,
+        0.5751044277360066,
+        0.5396035805626599
+      ]
+    }
+  }
+}

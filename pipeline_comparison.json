@@ -1,0 +1,683 @@
+{
+  "report_version": 1,
+  "updated": "2026-06-04",
+  "cv_protocol": {
+    "folds": 5,
+    "split": "StratifiedKFold",
+    "seed": 42,
+    "metrics": [
+      "balanced_accuracy",
+      "macro_f1"
+    ]
+  },
+  "primary_pipeline_ba": 0.668,
+  "pipelines": [
+    {
+      "pipeline_id": "1",
+      "name": "DINOv2-S + LoRA + linear (HP best)",
+      "tag": "r8_e30_cosine",
+      "method": "lora_linear",
+      "results": {
+        "balanced_accuracy_mean": 0.668,
+        "balanced_accuracy_std": 0.05455272678794342,
+        "macro_f1_mean": 0.6629399579347082,
+        "macro_f1_std": 0.05249984914791096,
+        "per_fold_balanced_accuracy": [
+          0.7,
+          0.62,
+          0.76,
+          0.64,
+          0.62
+        ],
+        "ba_mean": 0.668,
+        "ba_std": 0.05455272678794342,
+        "f1_mean": 0.6629399579347082,
+        "f1_std": 0.05249984914791096,
+        "per_fold_ba": [
+          0.7,
+          0.62,
+          0.76,
+          0.64,
+          0.62
+        ],
+        "per_fold_macro_f1": [
+          0.6917614549193496,
+          0.6173060528559249,
+          0.7523925756420036,
+          0.6372961816305469,
+          0.6159435246257161
+        ],
+        "per_fold_f1": [
+          0.6917614549193496,
+          0.6173060528559249,
+          0.7523925756420036,
+          0.6372961816305469,
+          0.6159435246257161
+        ]
+      },
+      "config": {
+        "model": "vit_small_patch14_dinov2.lvd142m",
+        "classifier": "linear",
+        "rank": 8,
+        "epochs": 30,
+        "input_size": [
+          3,
+          518,
+          518
+        ],
+        "augmentation": {
+          "mixup_alpha": 0.0,
+          "cutmix_alpha": 0.0,
+          "randaugment": false,
+          "cosine_lr": true
+        }
+      },
+      "oof": {
+        "per_class_recall": {
+          "Class_0": 0.72,
+          "Class_1": 0.8,
+          "Class_2": 0.68,
+          "Class_3": 0.58,
+          "Class_4": 0.56
+        },
+        "macro_f1": 0.668022096576933,
+        "confusion_matrix": [
+          [
+            36,
+            0,
+            5,
+            6,
+            3
+          ],
+          [
+            0,
+            40,
+            3,
+            4,
+            3
+          ],
+          [
+            3,
+            3,
+            34,
+            5,
+            5
+          ],
+          [
+            8,
+            3,
+            5,
+            29,
+            5
+          ],
+          [
+            0,
+            5,
+            13,
+            4,
+            28
+          ]
+        ],
+        "class_names": null
+      },
+      "source_json": "grid_runs\\r8_e30_cosine.json"
+    },
+    {
+      "pipeline_id": "2",
+      "name": "CLIP (clip_zeroshot)",
+      "tag": "clip_zeroshot",
+      "method": "clip_zeroshot",
+      "results": {
+        "balanced_accuracy_mean": 0.16,
+        "balanced_accuracy_std": 0.01264911064067352,
+        "macro_f1_mean": 0.0887446194467471,
+        "macro_f1_std": 0.022853374031016914,
+        "per_fold_balanced_accuracy": [
+          0.15999999999999998,
+          0.15999999999999998,
+          0.16,
+          0.13999999999999999,
+          0.18
+        ],
+        "ba_mean": 0.16,
+        "ba_std": 0.01264911064067352,
+        "f1_mean": 0.0887446194467471,
+        "f1_std": 0.022853374031016914,
+        "per_fold_ba": [
+          0.15999999999999998,
+          0.15999999999999998,
+          0.16,
+          0.13999999999999999,
+          0.18
+        ],
+        "per_fold_macro_f1": [
+          0.0817966903073286,
+          0.0838095238095238,
+          0.06666666666666667,
+          0.07857142857142857,
+          0.13287878787878787
+        ],
+        "per_fold_f1": [
+          0.0817966903073286,
+          0.0838095238095238,
+          0.06666666666666667,
+          0.07857142857142857,
+          0.13287878787878787
+        ]
+      },
+      "config": {
+        "clip_model": "ViT-B-32",
+        "pretrained": "openai"
+      },
+      "oof": null,
+      "source_json": "clip_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "2",
+      "name": "CLIP (clip_feature_lr)",
+      "tag": "clip_feature_lr",
+      "method": "clip_feature_lr",
+      "results": {
+        "balanced_accuracy_mean": 0.508,
+        "balanced_accuracy_std": 0.06764613810115104,
+        "macro_f1_mean": 0.5068916339908129,
+        "macro_f1_std": 0.06751819697305364,
+        "per_fold_balanced_accuracy": [
+          0.42000000000000004,
+          0.45999999999999996,
+          0.52,
+          0.62,
+          0.52
+        ],
+        "ba_mean": 0.508,
+        "ba_std": 0.06764613810115104,
+        "f1_mean": 0.5068916339908129,
+        "f1_std": 0.06751819697305364,
+        "per_fold_ba": [
+          0.42000000000000004,
+          0.45999999999999996,
+          0.52,
+          0.62,
+          0.52
+        ],
+        "per_fold_macro_f1": [
+          0.41028571428571425,
+          0.46836363636363637,
+          0.5215808062355377,
+          0.6145860203869358,
+          0.5196419926822403
+        ],
+        "per_fold_f1": [
+          0.41028571428571425,
+          0.46836363636363637,
+          0.5215808062355377,
+          0.6145860203869358,
+          0.5196419926822403
+        ]
+      },
+      "config": {
+        "clip_model": "ViT-B-32",
+        "pretrained": "openai"
+      },
+      "oof": null,
+      "source_json": "clip_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "3",
+      "name": "RAG k=10 majority",
+      "tag": "majority",
+      "method": "majority",
+      "results": {
+        "balanced_accuracy_mean": 0.396,
+        "balanced_accuracy_std": 0.0794,
+        "macro_f1_mean": 0.3906,
+        "macro_f1_std": 0.0,
+        "per_fold_balanced_accuracy": [],
+        "ba_mean": 0.396,
+        "ba_std": 0.0794,
+        "f1_mean": 0.3906,
+        "f1_std": 0.0,
+        "per_fold_ba": [],
+        "per_fold_macro_f1": [],
+        "per_fold_f1": []
+      },
+      "config": {
+        "encoder": "vit_small_patch14_dinov2.lvd142m",
+        "k": 10,
+        "llm_model": null
+      },
+      "oof": null,
+      "source_json": "rag_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "3",
+      "name": "RAG k=10 llm (Qwen/Qwen2.5-0.5B-Instruct)",
+      "tag": "llm_Qwen2.5-0.5B-Instruct",
+      "method": "llm",
+      "results": {
+        "balanced_accuracy_mean": 0.22,
+        "balanced_accuracy_std": 0.0126,
+        "macro_f1_mean": 0.1154,
+        "macro_f1_std": 0.0152,
+        "per_fold_balanced_accuracy": [
+          0.22,
+          0.2,
+          0.22,
+          0.24,
+          0.22
+        ],
+        "ba_mean": 0.22,
+        "ba_std": 0.0126,
+        "f1_mean": 0.1154,
+        "f1_std": 0.0152,
+        "per_fold_ba": [
+          0.22,
+          0.2,
+          0.22,
+          0.24,
+          0.22
+        ],
+        "per_fold_macro_f1": [
+          0.104,
+          0.1,
+          0.13,
+          0.137,
+          0.106
+        ],
+        "per_fold_f1": [
+          0.104,
+          0.1,
+          0.13,
+          0.137,
+          0.106
+        ]
+      },
+      "config": {
+        "encoder": "vit_small_patch14_dinov2.lvd142m",
+        "k": 10,
+        "llm_model": "Qwen/Qwen2.5-0.5B-Instruct"
+      },
+      "oof": null,
+      "source_json": "rag_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "3",
+      "name": "RAG k=10 llm (Qwen/Qwen2.5-1.5B-Instruct)",
+      "tag": "llm_Qwen2.5-1.5B-Instruct",
+      "method": "llm",
+      "results": {
+        "balanced_accuracy_mean": 0.34,
+        "balanced_accuracy_std": 0.06693280212272604,
+        "macro_f1_mean": 0.3027977545506957,
+        "macro_f1_std": 0.07458808809746975,
+        "per_fold_balanced_accuracy": [
+          0.32,
+          0.24000000000000005,
+          0.44000000000000006,
+          0.32,
+          0.38
+        ],
+        "ba_mean": 0.34,
+        "ba_std": 0.06693280212272604,
+        "f1_mean": 0.3027977545506957,
+        "f1_std": 0.07458808809746975,
+        "per_fold_ba": [
+          0.32,
+          0.24000000000000005,
+          0.44000000000000006,
+          0.32,
+          0.38
+        ],
+        "per_fold_macro_f1": [
+          0.27166666666666667,
+          0.19473499473499473,
+          0.4136349924585218,
+          0.28173923373923376,
+          0.35221288515406163
+        ],
+        "per_fold_f1": [
+          0.27166666666666667,
+          0.19473499473499473,
+          0.4136349924585218,
+          0.28173923373923376,
+          0.35221288515406163
+        ]
+      },
+      "config": {
+        "encoder": "vit_small_patch14_dinov2.lvd142m",
+        "k": 10,
+        "llm_model": "Qwen/Qwen2.5-1.5B-Instruct"
+      },
+      "oof": null,
+      "source_json": "rag_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "3",
+      "name": "RAG k=10 llm (Qwen/Qwen2.5-3B-Instruct)",
+      "tag": "llm_Qwen2.5-3B-Instruct",
+      "method": "llm",
+      "results": {
+        "balanced_accuracy_mean": 0.372,
+        "balanced_accuracy_std": 0.07652450587883597,
+        "macro_f1_mean": 0.372435957171857,
+        "macro_f1_std": 0.07301609642406083,
+        "per_fold_balanced_accuracy": [
+          0.27999999999999997,
+          0.27999999999999997,
+          0.42000000000000004,
+          0.41999999999999993,
+          0.45999999999999996
+        ],
+        "ba_mean": 0.372,
+        "ba_std": 0.07652450587883597,
+        "f1_mean": 0.372435957171857,
+        "f1_std": 0.07301609642406083,
+        "per_fold_ba": [
+          0.27999999999999997,
+          0.27999999999999997,
+          0.42000000000000004,
+          0.41999999999999993,
+          0.45999999999999996
+        ],
+        "per_fold_macro_f1": [
+          0.2705486542443064,
+          0.30256958727546956,
+          0.42178031806514776,
+          0.40655248133509003,
+          0.4607287449392713
+        ],
+        "per_fold_f1": [
+          0.2705486542443064,
+          0.30256958727546956,
+          0.42178031806514776,
+          0.40655248133509003,
+          0.4607287449392713
+        ]
+      },
+      "config": {
+        "encoder": "vit_small_patch14_dinov2.lvd142m",
+        "k": 10,
+        "llm_model": "Qwen/Qwen2.5-3B-Instruct"
+      },
+      "oof": null,
+      "source_json": "rag_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "3",
+      "name": "RAG k=10 llm (Qwen/Qwen2.5-7B-Instruct)",
+      "tag": "llm_Qwen2.5-7B-Instruct",
+      "method": "llm",
+      "results": {
+        "balanced_accuracy_mean": 0.392,
+        "balanced_accuracy_std": 0.08447484832777151,
+        "macro_f1_mean": 0.3863250015983627,
+        "macro_f1_std": 0.08005865415521,
+        "per_fold_balanced_accuracy": [
+          0.28,
+          0.3,
+          0.4600000000000001,
+          0.44000000000000006,
+          0.48
+        ],
+        "ba_mean": 0.392,
+        "ba_std": 0.08447484832777151,
+        "f1_mean": 0.3863250015983627,
+        "f1_std": 0.08005865415521,
+        "per_fold_ba": [
+          0.28,
+          0.3,
+          0.4600000000000001,
+          0.44000000000000006,
+          0.48
+        ],
+        "per_fold_macro_f1": [
+          0.27771428571428575,
+          0.30287719298245613,
+          0.4423992673992673,
+          0.43314009661835745,
+          0.475494165277447
+        ],
+        "per_fold_f1": [
+          0.27771428571428575,
+          0.30287719298245613,
+          0.4423992673992673,
+          0.43314009661835745,
+          0.475494165277447
+        ]
+      },
+      "config": {
+        "encoder": "vit_small_patch14_dinov2.lvd142m",
+        "k": 10,
+        "llm_model": "Qwen/Qwen2.5-7B-Instruct"
+      },
+      "oof": null,
+      "source_json": "rag_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "1+",
+      "name": "Phikon-v2 + LoRA",
+      "tag": "phikonv2_lora",
+      "method": "lora_linear",
+      "results": {
+        "balanced_accuracy_mean": 0.576,
+        "balanced_accuracy_std": 0.068585712797929,
+        "macro_f1_mean": 0.5638471201970731,
+        "macro_f1_std": 0.07060083336147248,
+        "per_fold_balanced_accuracy": [
+          0.64,
+          0.6399999999999999,
+          0.45999999999999996,
+          0.6000000000000001,
+          0.54
+        ],
+        "ba_mean": 0.576,
+        "ba_std": 0.068585712797929,
+        "f1_mean": 0.5638471201970731,
+        "f1_std": 0.07060083336147248,
+        "per_fold_ba": [
+          0.64,
+          0.6399999999999999,
+          0.45999999999999996,
+          0.6000000000000001,
+          0.54
+        ],
+        "per_fold_macro_f1": [
+          0.6225306642675064,
+          0.6441457178299284,
+          0.45045426866398736,
+          0.5814286217215279,
+          0.5206763285024154
+        ],
+        "per_fold_f1": [
+          0.6225306642675064,
+          0.6441457178299284,
+          0.45045426866398736,
+          0.5814286217215279,
+          0.5206763285024154
+        ]
+      },
+      "config": {
+        "model": "phikon-v2",
+        "classifier": "linear",
+        "rank": 8,
+        "epochs": 25,
+        "input_size": null,
+        "hf_id": "owkin/phikon-v2"
+      },
+      "oof": null,
+      "source_json": "medical_lora_phikonv2_results.json"
+    },
+    {
+      "pipeline_id": "1",
+      "name": "DINOv2-S + LoRA (multi-seed repeats)",
+      "tag": "hp_best_v2",
+      "method": "lora_linear_repeats",
+      "results": {
+        "balanced_accuracy_mean": 0.6552,
+        "balanced_accuracy_std": 0.029437391188758558,
+        "macro_f1_mean": 0.6507707557835769,
+        "macro_f1_std": 0.03107236389556549,
+        "per_fold_balanced_accuracy": [
+          0.604,
+          0.66,
+          0.672,
+          0.692,
+          0.648
+        ],
+        "ba_mean": 0.6552,
+        "ba_std": 0.029437391188758558,
+        "f1_mean": 0.6507707557835769,
+        "f1_std": 0.03107236389556549,
+        "per_fold_ba": [
+          0.604,
+          0.66,
+          0.672,
+          0.692,
+          0.648
+        ],
+        "per_fold_macro_f1": [
+          0.5983301686750334,
+          0.6531156714540749,
+          0.6702201912743035,
+          0.6908332023124378,
+          0.6413545452020347
+        ],
+        "per_fold_f1": [
+          0.5983301686750334,
+          0.6531156714540749,
+          0.6702201912743035,
+          0.6908332023124378,
+          0.6413545452020347
+        ]
+      },
+      "config": {
+        "script": "run_lora_cv.py",
+        "base": "best_config.json (r8_e30_cosine)",
+        "epochs": 30,
+        "batch_size": 4,
+        "cosine_lr": true,
+        "classifier": "linear",
+        "model": "vit_small_patch14_dinov2.lvd142m",
+        "lora": "r=8, alpha=16, dropout=0.05, targets=qkv,proj,fc1,fc2",
+        "lora_lr": 0.0001,
+        "head_lr": 0.001,
+        "weight_decay": 0.01
+      },
+      "oof": null,
+      "source_json": "lora_repeat_runs\\hp_best_v2\\lora_repeats_summary.json",
+      "n_seeds": 5
+    }
+  ],
+  "report_table": [
+    {
+      "pipeline_id": "1",
+      "name": "DINOv2-S + LoRA + linear (HP best)",
+      "tag": "r8_e30_cosine",
+      "ba_mean": 0.668,
+      "ba_std": 0.05455272678794342,
+      "f1_mean": 0.6629399579347082,
+      "f1_std": 0.05249984914791096,
+      "has_oof": true,
+      "source_json": "grid_runs\\r8_e30_cosine.json"
+    },
+    {
+      "pipeline_id": "2",
+      "name": "CLIP (clip_zeroshot)",
+      "tag": "clip_zeroshot",
+      "ba_mean": 0.16,
+      "ba_std": 0.01264911064067352,
+      "f1_mean": 0.0887446194467471,
+      "f1_std": 0.022853374031016914,
+      "has_oof": false,
+      "source_json": "clip_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "2",
+      "name": "CLIP (clip_feature_lr)",
+      "tag": "clip_feature_lr",
+      "ba_mean": 0.508,
+      "ba_std": 0.06764613810115104,
+      "f1_mean": 0.5068916339908129,
+      "f1_std": 0.06751819697305364,
+      "has_oof": false,
+      "source_json": "clip_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "3",
+      "name": "RAG k=10 majority",
+      "tag": "majority",
+      "ba_mean": 0.396,
+      "ba_std": 0.0794,
+      "f1_mean": 0.3906,
+      "f1_std": 0.0,
+      "has_oof": false,
+      "source_json": "rag_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "3",
+      "name": "RAG k=10 llm (Qwen/Qwen2.5-0.5B-Instruct)",
+      "tag": "llm_Qwen2.5-0.5B-Instruct",
+      "ba_mean": 0.22,
+      "ba_std": 0.0126,
+      "f1_mean": 0.1154,
+      "f1_std": 0.0152,
+      "has_oof": false,
+      "source_json": "rag_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "3",
+      "name": "RAG k=10 llm (Qwen/Qwen2.5-1.5B-Instruct)",
+      "tag": "llm_Qwen2.5-1.5B-Instruct",
+      "ba_mean": 0.34,
+      "ba_std": 0.06693280212272604,
+      "f1_mean": 0.3027977545506957,
+      "f1_std": 0.07458808809746975,
+      "has_oof": false,
+      "source_json": "rag_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "3",
+      "name": "RAG k=10 llm (Qwen/Qwen2.5-3B-Instruct)",
+      "tag": "llm_Qwen2.5-3B-Instruct",
+      "ba_mean": 0.372,
+      "ba_std": 0.07652450587883597,
+      "f1_mean": 0.372435957171857,
+      "f1_std": 0.07301609642406083,
+      "has_oof": false,
+      "source_json": "rag_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "3",
+      "name": "RAG k=10 llm (Qwen/Qwen2.5-7B-Instruct)",
+      "tag": "llm_Qwen2.5-7B-Instruct",
+      "ba_mean": 0.392,
+      "ba_std": 0.08447484832777151,
+      "f1_mean": 0.3863250015983627,
+      "f1_std": 0.08005865415521,
+      "has_oof": false,
+      "source_json": "rag_pipeline_results.json"
+    },
+    {
+      "pipeline_id": "1+",
+      "name": "Phikon-v2 + LoRA",
+      "tag": "phikonv2_lora",
+      "ba_mean": 0.576,
+      "ba_std": 0.068585712797929,
+      "f1_mean": 0.5638471201970731,
+      "f1_std": 0.07060083336147248,
+      "has_oof": false,
+      "source_json": "medical_lora_phikonv2_results.json"
+    },
+    {
+      "pipeline_id": "1",
+      "name": "DINOv2-S + LoRA (multi-seed repeats)",
+      "tag": "hp_best_v2",
+      "ba_mean": 0.6552,
+      "ba_std": 0.029437391188758558,
+      "f1_mean": 0.6507707557835769,
+      "f1_std": 0.03107236389556549,
+      "has_oof": false,
+      "source_json": "lora_repeat_runs\\hp_best_v2\\lora_repeats_summary.json"
+    }
+  ]
+}
