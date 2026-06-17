@@ -2,7 +2,7 @@
 
 学号：**24124000** | 主指标：Balanced Accuracy / Macro-F1
 
-**GitHub 仓库**：https://github.com/countname23310/ML2-week15
+**GitHub 仓库**：https://github.com/countname23310/ML2_Course_Assignment
 
 ## 快速开始
 

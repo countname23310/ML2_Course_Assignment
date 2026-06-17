@@ -1,6 +1,6 @@
 # 实验代码清单（GitHub 上传指南）
 
-**仓库地址**：https://github.com/countname23310/ML2-week15
+**仓库地址**：https://github.com/countname23310/ML2_Course_Assignment
 
 本文档说明哪些代码需要上传、各脚本用途、以及依赖关系。
 
