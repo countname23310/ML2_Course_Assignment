@@ -16,7 +16,8 @@ oof_output/
 priority_runs/
 convnext_base_finetune.log
 
-# === 数据：只忽略无标签测试集，保留 250 张有标签训练集 ===
+# === 数据：图片不上传，本地从课程资料拷贝（见 data/README.md）===
+data/Class_*/
 data/unlabeled_cells/
 data/*.zip
 data/test_shuffled.zip
@@ -29,6 +30,43 @@ data/test_shuffled.zip
 *.safetensors
 *.bin
 *.onnx
+
+# === 核心 run 脚本白名单，其余 run_*.py 不上传 ===
+run_*.py
+!run_cv_baseline.py
+!run_lora_cv.py
+!run_lora_grid.py
+!run_remaining_angles.py
+!run_end2end_seed_fusion.py
+!run_linear_optimizations.py
+!run_submit_blend_csv.py
+!run_submit_pseudo_csv.py
+!run_unlabeled_pipeline.py
+
+# === 探索用单文件脚本 ===
+download_*.py
+lora_rag_analyze.py
+pipeline_report.py
+sync_pretrained_models.py
+medical_backbone.py
+
+# === 根目录实验 JSON（保留 best_config 与 results 内摘要）===
+*.json
+!best_config.json
+!results/**/*.json
+
+# === 文档（保留课程与复现说明）===
+*.md
+!README.md
+!CODE_MANIFEST.md
+!GITHUB_MINIMAL.md
+!15.md
+!data/README.md
+!results/README.md
+
+# === 杂项文本 ===
+*.txt
+!requirements.txt
 
 # === Python / 环境 ===
 __pycache__/
@@ -51,7 +89,7 @@ Thumbs.db
 *.swp
 ~$*.docx
 
-# === 本地 Word 模板（体积大，报告在 report/ 目录生成）===
+# === 本地 Word 模板 ===
 FINAL_REPORT_1.7.docx
 
 # === 根目录临时 CSV（正式提交放 results/）===

@@ -26,17 +26,19 @@ python run_submit_blend_csv.py --test-root data/unlabeled_cells/test_shuffled `
 
 ```
 week 15/
-├── results/              # 提交 CSV（上传 GitHub）
-├── vendor/               # 最小数据/划分工具（替代 refrence/ 中的 data + make_splits）
+├── results/              # 提交 CSV + metrics JSON（上传 GitHub）
+├── vendor/               # 最小数据/划分工具
+├── data/README.md        # 数据放置说明（图片不上传）
 ├── lora_common.py        # LoRA 训练公共模块
-├── run_*.py              # 各实验入口脚本
+├── cache_end2end_probs.py / lora_rag_cache.py
+├── run_lora_cv.py 等     # 核心复现脚本（见 GITHUB_MINIMAL.md）
 ├── runs/                 # 实验产物（gitignore，本地重跑）
-├── model_store/          # 预训练权重缓存（gitignore）
-├── data/                 # 训练数据 Class_0~4（上传）；unlabeled_cells/（gitignore）
-├── 15.md                 # 作业说明
-├── CODE_MANIFEST.md      # 实验脚本清单与上传说明
-└── WORK_SUMMARY.md       # 实验结果汇总
+├── model_store/          # 预训练权重（gitignore）
+├── 15.md / CODE_MANIFEST.md / GITHUB_MINIMAL.md
+└── report/               # LaTeX 报告（gitignore，本地生成 PDF）
 ```
+
+探索用 `run_*.py`（CLIP/RAG/VLM 等）与 `WORK_SUMMARY.md` 等**保留在本地**，默认不上传 GitHub。
 
 ## 主结果
 
@@ -53,7 +55,8 @@ week 15/
 | `refrence/` | 课程 reference 完整代码（本仓库用 `vendor/` 替代最小子集） |
 | `runs/` |  checkpoint / 中间 npz（~GB 级） |
 | `model_store/` | 预训练模型（~50GB） |
-| `data/unlabeled_cells/` | 61881 张测试图（课程数据，不上传） |
+| `data/Class_*/*.png` | 250 张训练图（课程数据，本地拷贝） |
+| `data/unlabeled_cells/` | 61881 张测试图 |
 
 ## 依赖
 
