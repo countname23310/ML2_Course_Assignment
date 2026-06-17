@@ -18,6 +18,8 @@ convnext_base_finetune.log
 
 # === 数据：只忽略无标签测试集，保留 250 张有标签训练集 ===
 data/unlabeled_cells/
+data/*.zip
+data/test_shuffled.zip
 
 # === 权重 / 缓存 / 中间结果 ===
 *.pt
