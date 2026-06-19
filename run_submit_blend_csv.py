@@ -47,10 +47,9 @@ from lora_common import (
     train_lora_fold,
 )
 from model_store_utils import apply_hf_offline_env, apply_project_cache_env, sync_timm_pretrained
-from run_cv_baseline import CLASS_NAMES, DATA_ROOT, CellFewShotDataset
-from run_pseudo_fusion_experiments import BLEND_W
+from cell_dataset import CLASS_NAMES, DATA_ROOT, CellFewShotDataset
 
-BLEND_W_DEFAULT = BLEND_W
+BLEND_W_DEFAULT = 0.72
 
 
 class TestImageDataset(Dataset):

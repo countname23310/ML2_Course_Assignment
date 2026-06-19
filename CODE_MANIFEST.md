@@ -13,20 +13,20 @@
 | 文件 | 作用 |
 |------|------|
 | `lora_common.py` | LoRA 构建、训练、特征提取、融合 |
-| `week15_data.py` | PathLabelDataset、SelfTrainPathDataset |
+| `cell_dataset.py` | PathLabelDataset、CellFewShotDataset、数据路径 |
 | `model_store_utils.py` | timm/HF 权重缓存与离线加载 |
 | `project_paths.py` | `vendor/` 与可选 `refrence/` 路径 |
 | `vendor/data.py` | 数据列表、ImagePathDataset |
 | `vendor/make_splits.py` | dev200 / frozen50 划分 |
+| `fusion_utils.py` | 5-fold 评估与多种子/分支概率融合 |
 | `stain_aug.py` | H&E 染色增强（可选） |
-| `medical_backbone.py` | Phikon 医学骨干（对比实验） |
 | `requirements.txt` | Python 依赖 |
 
 ### 主结果（BA=0.72）
 
 | 脚本 | 用途 | 输出 |
 |------|------|------|
-| `run_cv_baseline.py` | 冻结/微调 baseline CV | JSON |
+| `run_cv_baseline.py` | 冻结/微调 baseline CV（**仅本地**，不上传 GitHub） |
 | `run_lora_cv.py` | LoRA + Linear 5-fold CV | `lora_results*.json` |
 | `run_lora_grid.py` | HP grid | `best_config.json` |
 | `cache_end2end_probs.py` | 缓存 end2end 各折概率 | `runs/end2end_probs*/` |
@@ -40,8 +40,8 @@
 
 | 脚本 | 用途 |
 |------|------|
-| `unlabeled_pipeline.py` | 60k 可恢复伪标签 pipeline 核心 |
-| `run_unlabeled_pipeline.py` | 一键入口 |
+| `unlabeled_pipeline.py` | 60k 伪标签 pipeline 核心（**仅本地**） |
+| `run_unlabeled_pipeline.py` | 一键入口（**仅本地**） |
 | `run_blend_self_train.py` | dev200/frozen50 自训练（v4/v5） |
 | `run_pseudo_fusion_experiments.py` | A/B/C 诚实对比 arms |
 | `run_local_self_train.py` | 本地 frozen50 伪标签 |
@@ -149,7 +149,7 @@
 
 若仓库体积要控制，至少包含：
 
-1. 所有 `run_*.py` + `lora_common.py` + `week15_data.py` + `model_store_utils.py` + `unlabeled_pipeline.py`
+1. 核心 `run_*.py`（6 个）+ `cell_dataset.py` + `fusion_utils.py` + `lora_common.py` + `model_store_utils.py`
 2. `vendor/`、`project_paths.py`
 3. `requirements.txt`、`README.md`、本文件、`15.md`、`WORK_SUMMARY.md`
 4. `best_config.json`、`results/*.csv`

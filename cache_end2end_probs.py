@@ -31,7 +31,7 @@ from lora_common import (
     train_lora_fold,
 )
 from model_store_utils import apply_hf_offline_env, sync_timm_pretrained
-from run_cv_baseline import CLASS_NAMES, DATA_ROOT, CellFewShotDataset
+from cell_dataset import CLASS_NAMES, DATA_ROOT, CellFewShotDataset
 
 ROOT = Path(__file__).resolve().parent
 PROB_DIR = ROOT / "runs" / "end2end_probs"

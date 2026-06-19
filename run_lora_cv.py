@@ -41,15 +41,8 @@ from model_store_utils import (
     save_lora_checkpoint,
     sync_timm_pretrained,
 )
-from run_cv_baseline import (
-    DATA_ROOT,
-    CLASS_NAMES,
-    CellFewShotDataset,
-    eval_fold_predictions,
-    fit_predict_sklearn,
-    freeze_backbone,
-    run_mode_feature,
-)
+from cell_dataset import CLASS_NAMES, DATA_ROOT, CellFewShotDataset
+from fusion_utils import eval_fold_predictions, fit_predict_sklearn
 
 OUT_DEFAULT = Path(__file__).resolve().parent / "lora_results.json"
 OOF_DIR_DEFAULT = Path(__file__).resolve().parent / "oof_output"
@@ -195,6 +188,8 @@ def main() -> None:
 
     frozen_res = None
     if not args.skip_baseline:
+        from run_cv_baseline import freeze_backbone, run_mode_feature
+
         class NS:
             pass
 

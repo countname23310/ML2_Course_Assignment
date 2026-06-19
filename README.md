@@ -29,9 +29,11 @@ week 15/
 ├── results/              # 提交 CSV + metrics JSON（上传 GitHub）
 ├── vendor/               # 最小数据/划分工具
 ├── data/README.md        # 数据放置说明（图片不上传）
+├── cell_dataset.py       # 数据集与 data/ 路径（原 week15_data.py）
+├── fusion_utils.py       # CV 评估 + 多种子融合
 ├── lora_common.py        # LoRA 训练公共模块
 ├── cache_end2end_probs.py / lora_rag_cache.py
-├── run_lora_cv.py 等     # 核心复现脚本（见 GITHUB_MINIMAL.md）
+├── run_lora_*.py 等      # 6 个核心脚本（见 GITHUB_MINIMAL.md）
 ├── runs/                 # 实验产物（gitignore，本地重跑）
 ├── model_store/          # 预训练权重（gitignore）
 ├── 15.md / CODE_MANIFEST.md / GITHUB_MINIMAL.md

@@ -37,9 +37,9 @@ from lora_common import (
 )
 from make_splits import load_split
 from model_store_utils import apply_hf_offline_env, apply_project_cache_env, sync_timm_pretrained
-from run_cv_baseline import CLASS_NAMES
+from cell_dataset import CLASS_NAMES
 from run_submit_blend_csv import TestImageDataset, blend_predict, collate_test
-from week15_data import PathLabelDataset
+from cell_dataset import PathLabelDataset
 
 
 def main() -> None:

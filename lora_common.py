@@ -19,7 +19,7 @@ from torch.utils.data import DataLoader
 from tqdm import tqdm
 from torchvision import transforms as T
 
-from run_cv_baseline import CLASS_NAMES, NUM_CLASSES, build_pil_augment, make_collate
+from cell_dataset import CLASS_NAMES, NUM_CLASSES, build_pil_augment, make_collate
 
 from model_store_utils import load_timm_backbone
 

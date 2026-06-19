@@ -33,15 +33,12 @@ data/test_shuffled.zip
 
 # === 核心 run 脚本白名单，其余 run_*.py 不上传 ===
 run_*.py
-!run_cv_baseline.py
 !run_lora_cv.py
 !run_lora_grid.py
-!run_remaining_angles.py
 !run_end2end_seed_fusion.py
-!run_linear_optimizations.py
+!run_remaining_angles.py
 !run_submit_blend_csv.py
 !run_submit_pseudo_csv.py
-!run_unlabeled_pipeline.py
 
 # === 探索用单文件脚本 ===
 download_*.py
@@ -49,6 +46,8 @@ lora_rag_analyze.py
 pipeline_report.py
 sync_pretrained_models.py
 medical_backbone.py
+unlabeled_pipeline.py
+run_cv_baseline.py
 
 # === 根目录实验 JSON（保留 best_config 与 results 内摘要）===
 *.json

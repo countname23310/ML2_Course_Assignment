@@ -14,7 +14,7 @@ import numpy as np
 from sklearn.metrics import balanced_accuracy_score, f1_score
 
 from cache_end2end_probs import prob_path
-from run_strict_maha_fusion import fusion_majority_vote, fusion_prob_average
+from fusion_utils import fusion_majority_vote, fusion_prob_average
 
 ROOT = Path(__file__).resolve().parent
 PROB_DIR = ROOT / "runs" / "end2end_probs"

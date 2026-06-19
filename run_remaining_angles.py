@@ -16,7 +16,7 @@ from sklearn.metrics import balanced_accuracy_score, f1_score
 
 from cache_end2end_probs import prob_path, PROB_DIR
 from lora_rag_cache import cache_path, resolve_cache_dir
-from run_strict_maha_fusion import (
+from fusion_utils import (
     fusion_prob_average,
     linear_predict_proba,
     load_fold_features,
@@ -212,7 +212,7 @@ def main() -> None:
 
     if len(seeds) >= 3 and prob_path(1, 45, PROB_DIR).is_file():
         print("\n=== end2end 5-seed vote ===", flush=True)
-        from run_end2end_seed_fusion import fusion_majority_vote
+        from fusion_utils import fusion_majority_vote
         e5 = [42, 43, 44, 45, 46]
         e5 = [s for s in e5 if prob_path(1, s, PROB_DIR).is_file()]
         ba_list = []

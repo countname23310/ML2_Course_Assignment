@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
-"""Minimal dataset + paths for Pipeline 2/3 (no timm/medical dependency)."""
+"""Dataset classes and data paths for cell-nuclei classification."""
 from __future__ import annotations
 
 from pathlib import Path
 
 import numpy as np
+import torch
 from PIL import Image
 from torch.utils.data import Dataset
 from torchvision import transforms as T
@@ -24,6 +25,19 @@ def build_pil_augment() -> T.Compose:
             T.ColorJitter(brightness=0.25, contrast=0.25, saturation=0.2, hue=0.03),
         ]
     )
+
+
+def make_collate(eval_transform, train: bool, pil_augment: T.Compose | None):
+    def collate(batch):
+        imgs, ys, _ = zip(*batch)
+        xs = []
+        for im in imgs:
+            if train and pil_augment is not None:
+                im = pil_augment(im)
+            xs.append(eval_transform(im))
+        return torch.stack(xs), torch.tensor(ys, dtype=torch.long)
+
+    return collate
 
 
 class PathLabelDataset(Dataset):
